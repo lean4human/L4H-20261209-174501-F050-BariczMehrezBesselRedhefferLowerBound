@@ -24,6 +24,30 @@
           "value": "原文第 3 节通过原点处的极限确定了所提议的指数。猜想询问，以该指数构造的表达式能否在由第一个正零点确定的整个区间上为相邻阶归一化贝塞尔函数之比提供下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The excluded cases are ν = −1 and the endpoints x = ±j_{ν,1}. At the included point x = 0 each normalized function and the real power evaluate to one, yielding equality.",
+        "correspondence": {
+          "conclusion": "The real power with the exponent j_{ν,1}² divided by 4(ν + 1)(ν + 2) is at most the adjacent-order normalized Bessel ratio with order ν in the denominator.",
+          "correspondence": "The bilingual statements and frozen manuscript give the same comparisons. The Lean target preserves the quantifier order, both strict domain restrictions, the real exponent, and the non-strict lower inequality.",
+          "definitions": "The target uses the standard normalized Bessel power series with rising factorial denominators. The infimum of its positive zeros gives the classical first positive zero on the indicated range of orders.",
+          "hypotheses": "Both variables are real. The order satisfies ν > −1 and the absolute value of the argument is strictly smaller than the first positive zero at order ν.",
+          "reviewer": "site-review-KB0lf382UioDPloH11NglDG1dgkCYue77SzdIlZRGOs",
+          "scope": "The target covers the general lower inequality as posed. The origin limit supplies the ceiling for admissible lower exponents. The known upper inequality and Rayleigh-sum monotonicity at (3.1) have their own source coordinates.",
+          "source_statement": "In arXiv:1701.08446v1, §3, p. 8, the sentence introducing Conjecture 1 assigns conjectural status to the left-hand inequality in (3.2)."
+        },
+        "dependencies": "Target.lean imports Mathlib.RingTheory.Polynomial.Pochhammer and Mathlib.Analysis.SpecialFunctions.Pow.Real. The separate solution imports the fixed TrureTuring result and applies its negation of the corresponding claim.",
+        "domains": "The normalized series is even in the real argument and the paper states interior positivity for the denominator. The strict absolute-value premise gives a positive denominator for the Redheffer base.",
+        "evidence": {
+          "audit_sha256": "71dc3ae84df74a8e213d040f026e6aebfc82da755e341c25950cc7c55931e72a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c81f1c294f73fb8abf9cd7dbcf00e76195daf4dd2685003e41e61d9f890302a"
+        },
+        "nonvacuity": "The classical positive first zero makes the interval nonempty for each admissible order. The origin supplies a common admissible argument, and the fixed refutation uses a positive argument at order 30.",
+        "preparer": "site-publication-bf6008d2edc4d9e78bf734b0589984bbb0e69c83",
+        "reviewer": "site-review-KB0lf382UioDPloH11NglDG1dgkCYue77SzdIlZRGOs",
+        "source_sha256": "70b95ddf5a23e28beb78dc1749de0e945951a1427ddd42969afa8ec1b5094340",
+        "target_digest": "0b1b101c736aae58b657c3bfda3446332ecb1e6e3b20238830bb2b463f911299"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -35,7 +59,7 @@
         "revision": "bf6008d2edc4d9e78bf734b0589984bbb0e69c83",
         "sha256": "70b95ddf5a23e28beb78dc1749de0e945951a1427ddd42969afa8ec1b5094340"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b1b101c736aae58b657c3bfda3446332ecb1e6e3b20238830bb2b463f911299"
     }
   }
