@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174501-F050-BariczMehrezBesselRedhefferLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following inequality hold for every real order $\\nu>-1$ and every real $x$ with $|x|<j_{\\nu,1}$?\n\n$$\n\\left(\\frac{j_{\\nu,1}^{2}}{j_{\\nu,1}^{2}-x^{2}}\\right)^{\\frac{j_{\\nu,1}^{2}}{4(\\nu+1)(\\nu+2)}}\n\\leq \\frac{\\mathcal{J}_{\\nu+1}(x)}{\\mathcal{J}_{\\nu}(x)}.\n$$",
+          "title": "Baricz–Mehrez Conjecture 1 on the Redheffer Lower Bound for the Bessel Function Ratio",
+          "value": "The limit at the origin in §3 identifies the proposed exponent. The conjecture asks whether that exponent yields a lower bound for the ratio of consecutive normalized Bessel functions throughout the interval before the first positive zero."
+        },
+        "zh": {
+          "statement": "对每个满足 $\\nu>-1$ 的实数阶 $\\nu$，及每个满足 $|x|<j_{\\nu,1}$ 的实数 $x$，下列不等式是否成立？\n\n$$\n\\left(\\frac{j_{\\nu,1}^{2}}{j_{\\nu,1}^{2}-x^{2}}\\right)^{\\frac{j_{\\nu,1}^{2}}{4(\\nu+1)(\\nu+2)}}\n\\leq \\frac{\\mathcal{J}_{\\nu+1}(x)}{\\mathcal{J}_{\\nu}(x)}.\n$$",
+          "title": "Baricz–Mehrez 猜想 1：贝塞尔函数之比的 Redheffer 型下界",
+          "value": "原文第 3 节通过原点处的极限确定了所提议的指数。猜想询问，以该指数构造的表达式能否在由第一个正零点确定的整个区间上为相邻阶归一化贝塞尔函数之比提供下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Khaled Mehrez"
+        ],
+        "locator": "§3, p. 8, Conjecture 1, left-hand inequality in (3.2). The preceding sentence specifies the conjectured inequality.",
+        "path": "README.md",
+        "prior_credit": "Baricz and Mehrez posed the general lower bound and proved the order $\\nu=-1/2$ case in Theorem 6 on p. 8. They credit Ifantis–Siafarikas and Baricz–Wu with the upper bound. The cited TrureTuring theorem refutes the full conjectured lower bound using a counterexample at order 30.",
+        "revision": "bf6008d2edc4d9e78bf734b0589984bbb0e69c83",
+        "sha256": "70b95ddf5a23e28beb78dc1749de0e945951a1427ddd42969afa8ec1b5094340"
+      },
+      "state": "preparing",
+      "target_digest": "0b1b101c736aae58b657c3bfda3446332ecb1e6e3b20238830bb2b463f911299"
+    }
+  }
 }
