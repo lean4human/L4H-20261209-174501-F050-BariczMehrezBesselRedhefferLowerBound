@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoints ν = −1 and x = ±j_{ν,1} are excluded by strict inequalities. The argument x = 0 is included and gives equality.",
+      "clause": "real-domain",
+      "conclusion": "For each pair in this domain the target compares the proposed Redheffer lower bound with the adjacent-order normalized ratio using ≤.",
+      "definitions": "The radius is the first positive zero of the normalized function at order ν. Real absolute value gives the full interval centered at zero.",
+      "dependencies": "The interval uses bariczMehrezFirstZero and absolute value on ℝ, with normalized Bessel functions supplied by the target definitions.",
+      "hypotheses": "The paper and frozen statement impose ν > −1 and |x| < j_{ν,1}. Lean expresses the same strict comparisons as implication premises.",
+      "nonvacuity": "Each admissible order has a positive first zero and admits x = 0. The cited counterexample uses an admissible positive x at order 30.",
+      "quantifiers": "The source ranges over every real order ν and every real argument x. The two universal quantifiers in the target have type ℝ.",
+      "scope_and_credit": "The quantified domain is Baricz and Mehrez’s in Conjecture 1, §3, p. 8. Their proof at order −1/2 is a special case within that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 0 term is one. For x = 0 all terms with positive k vanish, so both normalized functions at the origin equal one.",
+      "clause": "normalized-series",
+      "conclusion": "The same series supplies the order ν + 1 numerator and order ν denominator in (3.2), and supplies the function defining the zero set.",
+      "definitions": "The numerator is the kth power of −x²/4. The real denominator is k! times the ascending Pochhammer polynomial of degree k at ν + 1.",
+      "dependencies": "The Lean definition uses the real infinite sum, natural factorial cast to ℝ, and Mathlib’s ascPochhammer evaluated at ν + 1.",
+      "hypotheses": "The conjecture uses the order ν > −1 and its successor ν + 1. At both orders every factor in each rising factorial is positive.",
+      "nonvacuity": "For ν > −1 the normalized Bessel power series converges for real x. Its value one at the origin also gives a nonzero denominator there.",
+      "quantifiers": "The target defines the normalized function for real order and real argument using a sum over all natural k starting at zero.",
+      "scope_and_credit": "The series is the standard normalization of the first-kind Bessel function. The product on p. 5 and differentiation identity (2.1) use this normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point zero is excluded from the positive zero set. Both interval endpoints ±j_{ν,1} are excluded from the bound, and x = 0 remains admissible.",
+      "clause": "first-positive-zero",
+      "conclusion": "The resulting first positive zero supplies both the radius in the hypothesis and the squared zero in the base and exponent of the proposed bound.",
+      "definitions": "The infimum of positive zeros equals the first positive zero for these Bessel functions. On positive arguments the normalization factor preserves the zeros of Jν.",
+      "dependencies": "The target’s set infimum depends on the normalized series and the order on ℝ. In the paper p. 1 names the first zero and p. 5 gives the positive-zero product.",
+      "hypotheses": "The zero-set definition requires both strict positivity and a vanishing normalized series at order ν. The source uses the classical positive zeros for ν > −1.",
+      "nonvacuity": "For the Bessel function at every admissible order the first positive zero exists and is attained. Its positivity makes the open interval nonempty.",
+      "quantifiers": "For each real order ν above −1 the manuscript selects the first positive zero at that order. The set defining the infimum ranges over real points.",
+      "scope_and_credit": "The radius is the order-ν zero introduced on p. 1 and used in (3.2) on p. 8. The target uses it to state the conjectured bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 the base is one, so the power is one. At the excluded endpoints its denominator would vanish, even though Lean real division is total.",
+      "clause": "redheffer-base-and-exponent",
+      "conclusion": "The real power of the specified base is the left operand of ≤ in the target and in the conjectured left-hand inequality (3.2).",
+      "definitions": "The base is j_{ν,1}² divided by j_{ν,1}² − x². The exponent is j_{ν,1}² divided by the full product 4(ν + 1)(ν + 2).",
+      "dependencies": "The two fractional expressions use ℝ. Mathlib’s real-power instance takes the real quotient for the exponent and the real quotient for the base.",
+      "hypotheses": "The strict bound on |x| and the positivity of the first zero give j_{ν,1}² − x² > 0. Both order factors in the exponent are positive.",
+      "nonvacuity": "For the included origin and all smaller-in-magnitude arguments the base is positive and the exponent is finite, so the real power is well defined.",
+      "quantifiers": "The displayed real power is formed individually for every real ν > −1 and every real x in the interval set by that order’s first positive zero.",
+      "scope_and_credit": "The authors give this lower exponent in (3.2) and compute the same value as the log-quotient limit at zero on p. 8, fixing its candidate sharp value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted and occurs at x = 0, where the normalized series at both orders is one. The absolute-value premise includes negative arguments.",
+      "clause": "lower-bound-and-ratio",
+      "conclusion": "The proposed power is at most the adjacent-order ratio. The frozen Lean proposition and both language statements preserve the ≤ direction.",
+      "definitions": "The right operand is the normalized function at order ν + 1 divided by the normalized function at order ν, both evaluated at x.",
+      "dependencies": "The conclusion depends on the normalized series and first-zero definitions in Target.lean. The portal target uses Mathlib and the fixed refutation is cited separately.",
+      "hypotheses": "Within |x| < j_{ν,1} the order-ν function is positive by the source’s interior positivity fact on p. 4, so the ratio has a nonzero denominator.",
+      "nonvacuity": "The order −1/2 instance is realized by the normalized cosine and sine expressions in Theorem 6. The order-30 refutation also uses a point inside the domain.",
+      "quantifiers": "One universal statement asserts the lower comparison for every admissible order ν and argument x, with the shifted order ν + 1 at that same x.",
+      "scope_and_credit": "Baricz and Mehrez state the left inequality as Conjecture 1 and establish its order −1/2 case. Ifantis–Siafarikas and Baricz–Wu are credited for the upper inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c81f1c294f73fb8abf9cd7dbcf00e76195daf4dd2685003e41e61d9f890302a",
+  "repository": "lean4human/L4H-20261209-174501-F050-BariczMehrezBesselRedhefferLowerBound",
+  "reviewer_operation": "site-review-KB0lf382UioDPloH11NglDG1dgkCYue77SzdIlZRGOs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s p. 8 introduction identifies the left inequality of (3.2) as Conjecture 1. The frozen statement and assumptions supply the two real universal quantifiers, strict first-zero interval, normalized series, rising factorial, and precisely the stated real exponent and lower comparison. The p. 8 limit bounds any valid lower exponent by the displayed value because the base exceeds one at interior nonzero points. The cited upper bound and the earlier Rayleigh-sum monotonicity conjecture have distinct scopes. The p. 8 order −1/2 theorem gives only the stated special case of the general lower inequality.",
+  "source_digest": "70b95ddf5a23e28beb78dc1749de0e945951a1427ddd42969afa8ec1b5094340",
+  "target_id": "proposition"
+}

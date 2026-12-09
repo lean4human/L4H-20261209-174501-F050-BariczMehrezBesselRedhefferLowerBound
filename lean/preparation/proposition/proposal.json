@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following inequality hold for every real order $\\nu>-1$ and every real $x$ with $|x|<j_{\\nu,1}$?",
+      "id": "real-domain",
+      "lean_fragment": "∀ ν : ℝ, -1 < ν → ∀ x : ℝ, |x| < bariczMehrezFirstZero ν →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{J}_{\\nu}$ be the normalized Bessel function of the first kind, defined by the series\n\n$$\n\\mathcal{J}_{\\nu}(x)=\\sum_{k=0}^{\\infty}\\frac{(-x^{2}/4)^{k}}{k!\\,(\\nu+1)_{k}}.\n$$\n\nHere $(a)_k=\\prod_{i=0}^{k-1}(a+i)$ is the rising factorial, with $(a)_0=1$.",
+      "id": "normalized-series",
+      "lean_fragment": "∑' k : ℕ, (-(x ^ 2) / 4) ^ k / ((k.factorial : ℝ) * (ascPochhammer ℝ k).eval (ν + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $j_{\\nu,1}$ is the first positive zero of $\\mathcal{J}_{\\nu}$, equivalently of the ordinary Bessel function $J_{\\nu}$.",
+      "id": "first-positive-zero",
+      "lean_fragment": "sInf {x : ℝ | 0 < x ∧ bariczMehrezNBessel ν x = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(\\frac{j_{\\nu,1}^{2}}{j_{\\nu,1}^{2}-x^{2}}\\right)^{\\frac{j_{\\nu,1}^{2}}{4(\\nu+1)(\\nu+2)}}",
+      "id": "redheffer-base-and-exponent",
+      "lean_fragment": "(bariczMehrezFirstZero ν ^ 2 / (bariczMehrezFirstZero ν ^ 2 - x ^ 2)) ^ (bariczMehrezFirstZero ν ^ 2 / (4 * (ν + 1) * (ν + 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left(\\frac{j_{\\nu,1}^{2}}{j_{\\nu,1}^{2}-x^{2}}\\right)^{\\frac{j_{\\nu,1}^{2}}{4(\\nu+1)(\\nu+2)}}\n\\leq \\frac{\\mathcal{J}_{\\nu+1}(x)}{\\mathcal{J}_{\\nu}(x)}.\n$$",
+      "id": "lower-bound-and-ratio",
+      "lean_fragment": "≤ bariczMehrezNBessel (ν + 1) x / bariczMehrezNBessel ν x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bf6008d2edc4d9e78bf734b0589984bbb0e69c83",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target encodes the normalized power series, first positive zero and the universal lower comparison. The proposed Lean submission cites the fixed theorem that negates the same comparison.",
+      "credit": "Árpád Baricz and Khaled Mehrez posed the lower inequality in arXiv:1701.08446v1 (2017) and proved the order −1/2 case in Theorem 6. They cite Ifantis–Siafarikas and Baricz–Wu for the upper bound. The fixed TrureTuring declaration refutes the universal lower bound.",
+      "motivation": "Section 3 computes the limit of the log ratio divided by the log Redheffer base at the origin. The conjecture asks whether the resulting exponent gives a lower bound on the entire first-zero interval.",
+      "statement": "Does the following inequality hold for every real order $\\nu>-1$ and every real $x$ with $|x|<j_{\\nu,1}$?\n\n$$\n\\left(\\frac{j_{\\nu,1}^{2}}{j_{\\nu,1}^{2}-x^{2}}\\right)^{\\frac{j_{\\nu,1}^{2}}{4(\\nu+1)(\\nu+2)}}\n\\leq \\frac{\\mathcal{J}_{\\nu+1}(x)}{\\mathcal{J}_{\\nu}(x)}.\n$$",
+      "title": "Baricz–Mehrez Conjecture 1 on the Redheffer Lower Bound for the Bessel Function Ratio"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标形式化归一化级数、首个正零点和普遍下界。拟提交的解答引用固定的 TrureTuring 声明，给出同一命题的否定。",
+      "credit": "Árpád Baricz 与 Khaled Mehrez 在 2017 年预印本提出该下界，并在定理 6 证明阶数为 −1/2 的特例。论文将已知上界归功于 Ifantis–Siafarikas 和 Baricz–Wu。固定的 TrureTuring 声明否证普遍下界。",
+      "motivation": "论文第 3 节在原点计算相邻阶函数之比的对数与 Redheffer 底数的对数之商的极限。猜想询问由此得到的指数能否在整个第一正零点区间上给出下界。",
+      "statement": "对每个满足 $\\nu>-1$ 的实数阶 $\\nu$，及每个满足 $|x|<j_{\\nu,1}$ 的实数 $x$，下列不等式是否成立？\n\n$$\n\\left(\\frac{j_{\\nu,1}^{2}}{j_{\\nu,1}^{2}-x^{2}}\\right)^{\\frac{j_{\\nu,1}^{2}}{4(\\nu+1)(\\nu+2)}}\n\\leq \\frac{\\mathcal{J}_{\\nu+1}(x)}{\\mathcal{J}_{\\nu}(x)}.\n$$",
+      "title": "Baricz–Mehrez 猜想 1：贝塞尔函数之比的 Redheffer 型下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174501-F050-BariczMehrezBesselRedhefferLowerBound",
+  "review_scope": {
+    "boundary_cases": "The excluded cases are ν = −1 and the endpoints x = ±j_{ν,1}. At the included point x = 0 each normalized function and the real power evaluate to one, yielding equality.",
+    "correspondence": {
+      "conclusion": "The real power with the exponent j_{ν,1}² divided by 4(ν + 1)(ν + 2) is at most the adjacent-order normalized Bessel ratio with order ν in the denominator.",
+      "correspondence": "The bilingual statements and frozen manuscript give the same comparisons. The Lean target preserves the quantifier order, both strict domain restrictions, the real exponent, and the non-strict lower inequality.",
+      "definitions": "The target uses the standard normalized Bessel power series with rising factorial denominators. The infimum of its positive zeros gives the classical first positive zero on the indicated range of orders.",
+      "hypotheses": "Both variables are real. The order satisfies ν > −1 and the absolute value of the argument is strictly smaller than the first positive zero at order ν.",
+      "reviewer": "site-review-KB0lf382UioDPloH11NglDG1dgkCYue77SzdIlZRGOs",
+      "scope": "The target covers the general lower inequality as posed. The origin limit supplies the ceiling for admissible lower exponents. The known upper inequality and Rayleigh-sum monotonicity at (3.1) have their own source coordinates.",
+      "source_statement": "In arXiv:1701.08446v1, §3, p. 8, the sentence introducing Conjecture 1 assigns conjectural status to the left-hand inequality in (3.2)."
+    },
+    "dependencies": "Target.lean imports Mathlib.RingTheory.Polynomial.Pochhammer and Mathlib.Analysis.SpecialFunctions.Pow.Real. The separate solution imports the fixed TrureTuring result and applies its negation of the corresponding claim.",
+    "domains": "The normalized series is even in the real argument and the paper states interior positivity for the denominator. The strict absolute-value premise gives a positive denominator for the Redheffer base.",
+    "nonvacuity": "The classical positive first zero makes the interval nonempty for each admissible order. The origin supplies a common admissible argument, and the fixed refutation uses a positive argument at order 30.",
+    "preparer": "site-publication-bf6008d2edc4d9e78bf734b0589984bbb0e69c83",
+    "reviewer": "site-review-KB0lf382UioDPloH11NglDG1dgkCYue77SzdIlZRGOs",
+    "source_sha256": "70b95ddf5a23e28beb78dc1749de0e945951a1427ddd42969afa8ec1b5094340",
+    "target_digest": "0b1b101c736aae58b657c3bfda3446332ecb1e6e3b20238830bb2b463f911299"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Khaled Mehrez"
+    ],
+    "locator": "§3, p. 8, Conjecture 1, left-hand inequality in (3.2). The preceding sentence specifies the conjectured inequality.",
+    "path": "README.md",
+    "prior_credit": "Baricz and Mehrez posed the general lower bound and proved the order $\\nu=-1/2$ case in Theorem 6 on p. 8. They credit Ifantis–Siafarikas and Baricz–Wu with the upper bound. The cited TrureTuring theorem refutes the full conjectured lower bound using a counterexample at order 30.",
+    "revision": "bf6008d2edc4d9e78bf734b0589984bbb0e69c83",
+    "sha256": "70b95ddf5a23e28beb78dc1749de0e945951a1427ddd42969afa8ec1b5094340"
+  },
+  "source_digest": "70b95ddf5a23e28beb78dc1749de0e945951a1427ddd42969afa8ec1b5094340",
+  "sources": {
+    "README.md": {
+      "sha256": "70b95ddf5a23e28beb78dc1749de0e945951a1427ddd42969afa8ec1b5094340"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.Polynomial.Pochhammer\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\n/-- The normalized Bessel function 𝒥_ν(x) = Σ (−x²/4)^k / (k! (ν+1)_k). -/\nnoncomputable def bariczMehrezNBessel (ν x : ℝ) : ℝ :=\n  ∑' k : ℕ, (-(x ^ 2) / 4) ^ k / ((k.factorial : ℝ) * (ascPochhammer ℝ k).eval (ν + 1))\n\n/-- The first positive zero j_{ν,1} of 𝒥_ν. -/\nnoncomputable def bariczMehrezFirstZero (ν : ℝ) : ℝ := sInf {x : ℝ | 0 < x ∧ bariczMehrezNBessel ν x = 0}\n\n/-- Conjecture 1, left-hand side of (3.2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ ν : ℝ, -1 < ν → ∀ x : ℝ, |x| < bariczMehrezFirstZero ν →\n    (bariczMehrezFirstZero ν ^ 2 / (bariczMehrezFirstZero ν ^ 2 - x ^ 2)) ^ (bariczMehrezFirstZero ν ^ 2 / (4 * (ν + 1) * (ν + 2)))\n      ≤ bariczMehrezNBessel (ν + 1) x / bariczMehrezNBessel ν x\n",
+    "state": "preparing",
+    "target_digest": "0b1b101c736aae58b657c3bfda3446332ecb1e6e3b20238830bb2b463f911299"
+  },
+  "target_id": "proposition"
+}
